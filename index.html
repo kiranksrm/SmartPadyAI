@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPaddy AI - Empowering Farmers with AI Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d5016;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #3d6b1f 0%, #5a9e2f 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,200 Q300,100 600,200 T1200,200 L1200,600 L0,600 Z" fill="rgba(255,255,255,0.05)"/></svg>') no-repeat center;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #2d5016;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .features {
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2d5016;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a7c2c 0%, #5a9e2f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        .feature-card h3 {
+            color: #2d5016;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .ai-benefits {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+        }
+
+        .ai-benefits h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2d5016;
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #4a7c2c;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .benefit-item h3 {
+            color: #2d5016;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .journey {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .journey h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2d5016;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #4a7c2c;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 45%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #4a7c2c;
+            border-radius: 50%;
+            top: 2rem;
+            border: 4px solid white;
+        }
+
+        .stats {
+            padding: 4rem 2rem;
+            background: #2d5016;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            background: #1a2f0e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer h4 {
+            margin-bottom: 1rem;
+            color: #8bc34a;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .timeline::before {
+                left: 0;
+            }
+            
+            .timeline-content {
+                width: 100%;
+                margin-left: 2rem !important;
+            }
+            
+            .timeline-dot {
+                left: 0;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-container">
+                <div class="logo">🌾</div>
+                <div class="logo-text">SmartPaddy AI</div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#benefits">AI Benefits</a></li>
+                    <li><a href="#journey">Farmer Journey</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Empowering Farmers with AI Technology</h1>
+            <p>An End-to-End AI Platform for Sustainable Paddy Farming and Direct Farmer-to-Consumer Trade</p>
+            <a href="#features" class="cta-button">Discover How It Works</a>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Comprehensive Farming Solutions</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Smart Sowing Guidance</h3>
+                <p>AI-powered recommendations for optimal sowing windows, suitable paddy varieties based on location, soil type, and seasonal conditions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Disease Detection</h3>
+                <p>Advanced computer vision analyzes leaf images from your mobile to detect diseases early and provides corrective guidance instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Yield Prediction</h3>
+                <p>Predictive AI models forecast expected yield and mandi prices 30-60 days ahead, helping you plan better harvesting strategies.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Financial Advisory</h3>
+                <p>Get personalized recommendations for government schemes, bank loans, and crop insurance options tailored to your needs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛒</div>
+                <h3>Direct Marketplace</h3>
+                <p>Connect directly with buyers, eliminate middlemen, and get fair prices for your produce with transparent trading.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌦️</div>
+                <h3>Weather Alerts</h3>
+                <p>Real-time weather risk alerts and forecasts help you protect your crops and make informed decisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-benefits" id="benefits">
+        <h2>How AI Transforms Your Farming</h2>
+        <div class="benefits-container">
+            <div class="benefit-item">
+                <h3>🤖 Predictive Intelligence</h3>
+                <p>Machine learning models analyze historical data, weather patterns, soil conditions, and market trends to provide accurate predictions for crop yield, disease outbreaks, and market prices. This helps you make data-driven decisions instead of relying on guesswork.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>👁️ Computer Vision Technology</h3>
+                <p>Simply take a photo of your crop leaves with your mobile phone. Our AI instantly analyzes the image to detect diseases, nutrient deficiencies, or pest infestations with high accuracy, providing immediate recommendations for treatment.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>🗣️ Multilingual Voice Interface</h3>
+                <p>Interact with SmartPaddy AI in your preferred language - Telugu, Hindi, or English. Voice-enabled features make the platform accessible to all farmers, regardless of literacy levels or technical expertise.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>📈 Market Intelligence</h3>
+                <p>AI algorithms track mandi prices across regions, analyze demand-supply patterns, and forecast price trends 30-60 days in advance, helping you choose the best time to sell your produce for maximum profit.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>🎯 Personalized Recommendations</h3>
+                <p>Every recommendation is tailored to your specific location, soil type, farm size, and crop variety. The AI learns from your farming patterns to provide increasingly accurate and personalized guidance over time.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>⚡ Real-Time Insights</h3>
+                <p>Get instant alerts on weather changes, disease outbreaks in your region, market price fluctuations, and new government schemes. Stay informed and act quickly to protect your crops and income.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="journey" id="journey">
+        <h2>Your Complete Farming Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Before Sowing</h3>
+                    <p>Get AI recommendations for optimal sowing dates, best paddy varieties for your region, soil preparation tips, and information on available subsidies and loans.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>During Growth</h3>
+                    <p>Monitor crop health with image-based disease detection, receive weather alerts, get fertilizer recommendations, and track growth milestones with AI guidance.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Pre-Harvest</h3>
+                    <p>View yield predictions, check market price forecasts, plan optimal harvest timing, and explore crop insurance options to protect your investment.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Post-Harvest</h3>
+                    <p>Access the direct marketplace to connect with buyers, compare offers, negotiate fair prices, and complete transparent transactions without middlemen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <h2 style="margin-bottom: 3rem;">Making a Real Impact</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>85%</h3>
+                <p>Disease Detection Accuracy</p>
+            </div>
+            <div class="stat-item">
+                <h3>30%</h3>
+                <p>Increase in Farmer Income</p>
+            </div>
+            <div class="stat-item">
+                <h3>60+</h3>
+                <p>Days Price Forecasting</p>
+            </div>
+            <div class="stat-item">
+                <h3>3</h3>
+                <p>Languages Supported</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div>
+                <h4>About SmartPaddy AI</h4>
+                <p>Transforming agriculture through artificial intelligence, empowering farmers with predictive insights and direct market access for sustainable farming.</p>
+            </div>
+            <div>
+                <h4>Key Features</h4>
+                <a href="#">Disease Detection</a>
+                <a href="#">Yield Prediction</a>
+                <a href="#">Market Intelligence</a>
+                <a href="#">Financial Advisory</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Tutorials</a>
+                <a href="#">FAQs</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div>
+                <h4>Connect</h4>
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">WhatsApp Support</a>
+                <a href="#">Mobile App</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmartPaddy AI. All rights reserved. | Aligned with Digital India & Sustainable Development Goals</p>
+        </div>
+    </footer>
+</body>
+</html>
